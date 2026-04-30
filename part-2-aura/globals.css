@@ -1,0 +1,115 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --font-nunito: 'Nunito', sans-serif;
+    --font-dm-serif: 'DM Serif Display', serif;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    font-family: var(--font-nunito);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: var(--font-dm-serif);
+    font-weight: 400;
+    line-height: 1.08;
+    letter-spacing: -0.01em;
+  }
+}
+
+@layer components {
+  /* ── SECTION LABEL ── */
+  .section-label {
+    @apply text-[0.67rem] font-bold tracking-[0.16em] uppercase text-gold;
+  }
+
+  /* ── SECTION DIVIDER ── */
+  .sdiv {
+    @apply flex items-center gap-4 mb-10;
+  }
+  .sdiv::after {
+    content: '';
+    @apply flex-1 h-px bg-cream-dark;
+  }
+
+  /* ── CARD ── */
+  .card {
+    @apply border border-cream-dark rounded-2xl transition-shadow duration-200 hover:shadow-card;
+  }
+
+  /* ── REVIEW CARD ── */
+  .review-card {
+    @apply card p-6;
+  }
+
+  /* ── SPEC CELL ── */
+  .spec-cell {
+    @apply bg-white p-7 flex items-start gap-4 transition-colors duration-200 hover:bg-cream;
+  }
+
+  /* ── CART PANEL ── */
+  .cart-panel {
+    @apply bg-white border-[1.5px] border-cream-dark rounded-[1.25rem] p-8 sticky top-[calc(60px+2rem)] h-fit;
+  }
+
+  /* ── BUTTONS ── */
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 px-7 py-[0.875rem]
+           rounded-full font-bold text-sm tracking-[0.02em]
+           border-0 cursor-pointer transition-all duration-300;
+  }
+  .btn-primary {
+    @apply btn bg-ink text-white hover:bg-ink-secondary hover:-translate-y-0.5 hover:shadow-btn;
+  }
+  .btn-precision {
+    @apply btn bg-ink text-white hover:bg-ink-secondary hover:-translate-y-0.5 hover:shadow-btn;
+  }
+  .btn-mood {
+    @apply btn bg-gold text-white hover:bg-gold-light hover:-translate-y-0.5 hover:shadow-btn;
+  }
+  .btn-value {
+    @apply btn bg-sage text-white hover:bg-sage-light hover:-translate-y-0.5 hover:shadow-btn;
+  }
+  .btn-ghost {
+    @apply btn bg-transparent text-ink border-[1.5px] border-cream-dark hover:border-ink;
+  }
+
+  /* ── ATC BUTTON (full width) ── */
+  .btn-atc {
+    @apply w-full py-4 rounded-2xl font-extrabold text-[0.95rem] tracking-[0.02em]
+           border-0 cursor-pointer transition-all duration-300
+           hover:-translate-y-px;
+  }
+  .btn-atc-precision { @apply btn-atc bg-ink text-white hover:bg-ink-secondary hover:shadow-btn; }
+  .btn-atc-mood      { @apply btn-atc bg-gold text-white hover:bg-gold-light hover:shadow-btn; }
+  .btn-atc-value     { @apply btn-atc bg-sage text-white hover:bg-sage-light hover:shadow-btn; }
+
+  /* ── QTY STEPPER ── */
+  .qty-row {
+    @apply flex items-center border-[1.5px] border-cream-dark rounded-full w-fit overflow-hidden;
+  }
+  .qty-btn {
+    @apply w-9 h-9 bg-transparent border-0 cursor-pointer text-lg font-bold text-ink
+           flex items-center justify-center hover:bg-cream transition-colors duration-150;
+  }
+  .qty-num {
+    @apply font-bold text-base min-w-[2rem] text-center;
+  }
+}
+
+@layer utilities {
+  /* ── OPACITY ANIMATION INIT (for framer-motion) ── */
+  .opacity-init { opacity: 0; }
+
+  /* ── STARS ── */
+  .stars { @apply text-[#C8921A] text-sm tracking-[0.04em]; }
+  .stars-sm { @apply text-[#C8921A] text-xs; }
+}
